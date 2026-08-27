@@ -1,0 +1,24 @@
+name: Mock Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch: # Allows manual trigger from the Actions tab
+
+jobs:
+  mock-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Mock Build Step
+        run: |
+          echo "====> Compiling top-secret binaries..."
+          sleep 2
+          echo "====> Packaging artifact.zip..."
+
+      - name: Mock Deploy Step
+        run: |
+          echo "====> Pretending to publish release assets..."
+          echo "====> Successfully deployed version ${{ github.ref_name }}! (Nothing was actually sent)"
